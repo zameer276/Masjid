@@ -1,0 +1,56 @@
+{
+  "entities": {
+    "PrayerTime": {
+      "title": "PrayerTime",
+      "description": "A single prayer time entry.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Name of the prayer (e.g., Fajr)" },
+        "time": { "type": "string", "description": "Adhan time" },
+        "iqamah": { "type": "string", "description": "Iqamah time" },
+        "order": { "type": "integer", "description": "Display order" }
+      },
+      "required": ["name", "time", "iqamah", "order"]
+    },
+    "MasjidConfig": {
+      "title": "MasjidConfig",
+      "description": "General masjid configuration.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "address": { "type": "string" },
+        "phone": { "type": "string" },
+        "email": { "type": "string" },
+        "announcement": { "type": "string" },
+        "lastUpdated": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "address", "phone", "email"]
+    },
+    "Announcement": {
+      "title": "Announcement",
+      "description": "A masjid announcement.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "content": { "type": "string" },
+        "date": { "type": "string", "format": "date-time" },
+        "active": { "type": "boolean" }
+      },
+      "required": ["title", "content", "date", "active"]
+    }
+  },
+  "firestore": {
+    "/prayers/{prayerId}": {
+      "schema": "PrayerTime",
+      "description": "Collection of prayer times."
+    },
+    "/config/{configId}": {
+      "schema": "MasjidConfig",
+      "description": "Masjid configuration document."
+    },
+    "/announcements/{announcementId}": {
+      "schema": "Announcement",
+      "description": "Collection of announcements."
+    }
+  }
+}
